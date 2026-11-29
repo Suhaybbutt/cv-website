@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free online CV maker. Create a professional resume in minutes and save it as PDF.">
+<title>Free CV Maker — Build Your Resume</title>
+<style>
+:root{--blue:#1769e0;--navy:#102e50;--ink:#172b45;--muted:#63758b;--line:#dce6f2;--bg:#f4f7fc;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(120deg,#0e4eaa,#2586f3);color:#fff;padding:34px 20px 42px;text-align:center}
+.topline{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#dcecff;font-weight:800}
+header h1{font-size:clamp(27px,4vw,43px);line-height:1.12;margin:10px 0}header p{color:#e5f1ff;margin:10px auto 0;max-width:650px}
+.wrap{max-width:1300px;margin:26px auto;padding:0 18px}.layout{display:grid;grid-template-columns:minmax(320px,440px) minmax(340px,1fr);gap:22px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:0 10px 35px #173b6810}
+h2{font-size:19px;margin:0 0 15px}.muted{color:var(--muted)}.form-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.pill{background:#eaf3ff;color:#175dbb;border-radius:30px;padding:5px 10px;font-size:11px;font-weight:800}
+.group{border-top:1px solid #edf1f7;padding-top:17px;margin-top:17px}.group h3{font-size:14px;margin:0 0 12px;color:#25496f}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.full{grid-column:1/-1}
+label{font-size:12px;font-weight:750;color:#415873}
+input,textarea{width:100%;font:inherit;font-size:13px;color:var(--ink);border:1px solid #d6e1ee;border-radius:9px;padding:10px 11px;background:#fbfdff;outline:none}
+input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769e018}textarea{min-height:82px;resize:vertical}.short{min-height:65px}
+.template-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:13px}
+.tpl{border:1px solid var(--line);border-radius:9px;background:#fff;padding:8px 3px;color:#48617d;font-size:11px;font-weight:800;cursor:pointer}
+.tpl b{display:block;font-size:17px;line-height:1.4}.tpl.active{border:2px solid var(--blue);background:#eff6ff;color:var(--blue);padding:7px 2px}
+.photo-row{display:flex;align-items:center;gap:12px}.avatar{width:54px;height:54px;border-radius:50%;background:#eaf2fc;display:grid;place-items:center;overflow:hidden;color:#4674aa;font-size:21px}.avatar img{width:100%;height:100%;object-fit:cover}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:800;cursor:pointer;font-size:13px}.primary{background:var(--blue);color:white}.soft{background:#edf4ff;color:#185dbb}.dark{background:#173b63;color:white}.btn:hover{filter:brightness(.96)}.hint{font-size:11px;color:#71839a;margin:10px 0 0}
+.preview{position:sticky;top:14px}.previewbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.previewbar h2{margin:0}
+.paper{background:white;min-height:780px;padding:44px 48px;border:1px solid #e0e7f0;box-shadow:0 12px 40px #15365d12;overflow-wrap:anywhere;color:#25364b}
+.cvhead{display:flex;align-items:center;gap:18px;border-bottom:2px solid #e9eef5;padding-bottom:20px}
+.cvphoto{width:88px;height:88px;border-radius:50%;object-fit:cover;display:none}.cvname{font-size:32px;line-height:1.1;margin:0 0 5px;color:#123b69}.jobtitle{color:#1769e0;font-weight:700;font-size:14px;margin-bottom:8px}.contact{display:flex;flex-wrap:wrap;gap:5px 13px;color:#66778d;font-size:11px}
+.cvsection{margin-top:23px}.cvsection h3{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#1769e0;border-bottom:1px solid #dce7f3;padding-bottom:7px;margin:0 0 10px}.cvsection p{white-space:pre-line;font-size:13px;line-height:1.65;margin:0;color:#35465b}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{background:#edf4ff;color:#175dbb;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:700}
+.item{margin:0 0 12px}.item strong{display:block;font-size:13px;color:#263e5b}.item small{color:#71839a;font-size:11px}.item p{margin-top:4px}
+.paper.t2{border-top:9px solid #1769e0}.t2 .cvhead{border:0;background:#f2f7ff;margin:-44px -48px 20px;padding:35px 48px}.t2 .cvname{color:#1769e0}
+.paper.t3{border-left:13px solid #173f6b}.t3 .cvname{font-family:Georgia,serif}
+.paper.t4{font-family:Georgia,serif}.t4 .cvhead{justify-content:center;text-align:center;flex-direction:column}.t4 .contact{justify-content:center}.t4 .cvsection h3{text-align:center}
+.paper.t5{border-top:8px solid #168879}.t5 .cvsection h3{color:#168879}.t5 .jobtitle{color:#168879}.t6 .cvname{color:#7044a6}.t6 .cvsection h3{color:#7044a6;border-color:#e7dcf3}.t7{background:#fcfcf8}.t7 .cvname{color:#3c5142}.t7 .cvsection h3{color:#54745b}.t8 .cvhead{border-bottom:4px double #a57a36}.t8 .cvsection h3{color:#9a702e}.t9{border-radius:0;border-top:15px solid #253b57}.t9 .cvname{letter-spacing:1px}.t10 .cvhead{background:#172f4e;color:white;margin:-44px -48px 20px;padding:35px 48px}.t10 .cvname{color:white}.t10 .contact{color:#d6e3f1}.t10 .jobtitle{color:#9dc8ff}
+.steps{margin:45px 0 24px;text-align:center}.steps h2{font-size:26px;color:#173b63}.stepgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{background:#fff;border:1px solid var(--line);border-radius:15px;padding:21px}.num{width:39px;height:39px;display:grid;place-items:center;margin:auto;background:#eaf3ff;color:#1769e0;border-radius:50%;font-weight:900}.step h3{font-size:16px;margin:9px 0 5px}.step p{font-size:13px;color:var(--muted);margin:0}
+footer{text-align:center;color:#8090a3;font-size:12px;padding:20px}
+@media(max-width:920px){.layout{grid-template-columns:1fr}.preview{position:static}.paper{min-height:650px}}
+@media(max-width:560px){header{padding:30px 15px}.wrap{padding:0 10px}.panel{padding:15px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.template-grid{grid-template-columns:repeat(5,1fr)}.paper{padding:26px 22px;min-height:600px}.t2 .cvhead,.t10 .cvhead{margin:-26px -22px 18px;padding:25px 22px}.cvname{font-size:26px}.cvphoto{width:68px;height:68px}.stepgrid{grid-template-columns:1fr}.previewbar{align-items:flex-start}}
+@page{size:A4;margin:12mm}
+@media print{body{background:white}.no-print,header,.steps,footer,.formpanel,.previewbar{display:none!important}.wrap{margin:0;padding:0;max-width:none}.layout{display:block}.panel{border:0;padding:0;box-shadow:none}.preview{position:static}.paper{min-height:0;border:0;box-shadow:none;padding:0}.t2 .cvhead,.t10 .cvhead{margin:0 0 18px;padding:20px}.paper *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.cvsection{break-inside:avoid}.item{break-inside:avoid}}
+
+/* Admin panel */
+.admin-trigger{border:0;background:transparent;color:#8294a8;font-size:11px;cursor:pointer;margin-left:10px;text-decoration:underline}
+.admin-overlay{position:fixed;inset:0;background:#0b1e35b8;z-index:9999;display:grid;place-items:center;padding:18px}
+.admin-modal{position:relative;background:#fff;border-radius:18px;padding:28px;width:min(100%,390px);box-shadow:0 25px 80px #06172b55;text-align:center}
+.admin-close{position:absolute;right:14px;top:10px;border:0;background:transparent;font-size:26px;color:#71839a;cursor:pointer}
+.admin-mark{font-size:34px}.admin-modal h2{margin:8px 0}.admin-modal p{font-size:13px;color:#71839a;margin:0 0 16px}.admin-error{font-size:12px;color:#c0392b;margin-top:10px;min-height:16px}
+.admin-dashboard{max-width:1100px;margin:25px auto;padding:24px;background:white;border:1px solid #dce6f2;border-radius:18px;box-shadow:0 10px 35px #173b6810}
+.admin-dash-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.admin-dash-head h2{font-size:25px;margin:5px 0}.admin-dash-head p{color:#71839a;font-size:13px;margin:0}.admin-tag{font-size:10px;letter-spacing:1.5px;color:#1769e0;font-weight:900}
+.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:22px 0}.admin-stat{padding:18px;border:1px solid #e1eaf5;border-radius:13px;background:#f8fbff}.admin-stat span,.admin-stat small{display:block;color:#6d7f94;font-size:12px}.admin-stat strong{display:block;font-size:32px;color:#173b63;margin:5px 0}.admin-lower{display:grid;grid-template-columns:1fr 1fr;gap:22px}.admin-lower h3{font-size:15px}.admin-barrow{display:grid;grid-template-columns:85px 1fr 25px;gap:8px;align-items:center;font-size:12px;margin:10px 0}.admin-bar{height:9px;border-radius:20px;background:#edf2f8;overflow:hidden}.admin-bar i{display:block;height:100%;background:#1769e0;border-radius:20px}.admin-recent{font-size:12px;color:#60738c;line-height:1.9}.admin-note{font-size:11px;color:#8795a6;margin-top:20px;border-top:1px solid #edf1f7;padding-top:12px}
+@media(max-width:600px){.admin-stats{grid-template-columns:1fr}.admin-lower{grid-template-columns:1fr}.admin-dashboard{margin:15px 10px;padding:16px}}
+@media print{#adminGate,#adminDashboard,.admin-trigger{display:none!important}}
+
+</style></head>
+<body>
+<header><div class="topline">Free • Fast • Professional</div><h1>Free CV Maker - 2 Minute Me Apna CV Banao</h1><p>Apni details add karein, design choose karein aur professional CV PDF me save karein.</p></header>
+<main class="wrap">
+<div class="layout">
+<section class="panel formpanel">
+<div class="form-head"><h2>✍️ Apni details bharein</h2><span class="pill">100% FREE</span></div>
+<div class="group" style="border:0;padding:0;margin:0"><h3>1. Template choose karein</h3>
+<div class="template-grid">
+<button class="tpl active" data-t="1"><b>▤</b>Classic</button><button class="tpl" data-t="2"><b>▣</b>Modern</button><button class="tpl" data-t="3"><b>▥</b>Elegant</button><button class="tpl" data-t="4"><b>✦</b>Minimal</button><button class="tpl" data-t="5"><b>◈</b>Teal</button>
+<button class="tpl" data-t="6"><b>◆</b>Creative</button><button class="tpl" data-t="7"><b>▧</b>Clean</button><button class="tpl" data-t="8"><b>✧</b>Classic+</button><button class="tpl" data-t="9"><b>▤</b>Bold</button><button class="tpl" data-t="10"><b>◩</b>Executive</button>
+</div></div>
+<div class="group"><h3>2. Personal information</h3><div class="grid">
+<div class="field full"><label>Full name *</label><input id="name" placeholder="e.g. Ali Ahmed"></div>
+<div class="field full"><label>Professional title</label><input id="title" placeholder="e.g. Graphic Designer"></div>
+<div class="field"><label>Phone</label><input id="phone" placeholder="+92 300 1234567"></div>
+<div class="field"><label>Email</label><input id="email" type="email" placeholder="you@example.com"></div>
+<div class="field full"><label>Address / City</label><input id="address" placeholder="Lahore, Pakistan"></div>
+<div class="field full"><label>Profile photo (optional)</label><div class="photo-row"><div class="avatar" id="avatar">＋</div><input id="photo" type="file" accept="image/*"></div></div>
+<div class="field full"><label>Professional summary</label><textarea id="summary" placeholder="2-3 lines about your experience, strengths and career goals..."></textarea></div>
+</div></div>
+<div class="group"><h3>3. Work experience</h3><div class="grid">
+<div class="field"><label>Job title</label><input id="job" placeholder="e.g. Sales Assistant"></div><div class="field"><label>Company</label><input id="company" placeholder="Company name"></div>
+<div class="field"><label>Duration</label><input id="duration" placeholder="2022 - 2025"></div><div class="field"><label>Location</label><input id="workplace" placeholder="Lahore"></div>
+<div class="field full"><label>Responsibilities / achievements</label><textarea id="experience" placeholder="Describe your main work and achievements..."></textarea></div>
+</div></div>
+<div class="group"><h3>4. Education</h3><div class="grid">
+<div class="field"><label>Degree / Qualification</label><input id="degree" placeholder="e.g. B.Com"></div><div class="field"><label>Institute</label><input id="institute" placeholder="College / University"></div>
+<div class="field"><label>Year</label><input id="year" placeholder="2021 - 2024"></div><div class="field"><label>Grade (optional)</label><input id="grade" placeholder="e.g. A / 3.5 CGPA"></div>
+</div></div>
+<div class="group"><h3>5. Skills & languages</h3><div class="grid">
+<div class="field full"><label>Skills (comma separated)</label><textarea id="skills" class="short" placeholder="Communication, MS Office, Teamwork"></textarea></div>
+<div class="field full"><label>Languages</label><input id="languages" placeholder="Urdu (Native), English (Intermediate)"></div>
+</div></div>
+<div class="group"><h3>6. Extra information (optional)</h3><div class="grid">
+<div class="field full"><label>Certifications</label><textarea id="certs" class="short" placeholder="Course or certificate — institute, year"></textarea></div>
+<div class="field full"><label>Projects / Achievements</label><textarea id="projects" class="short" placeholder="Project name — short description"></textarea></div>
+</div></div>
+<div class="actions"><button class="btn primary" onclick="window.print()">⬇ Download PDF</button><button class="btn dark" id="share">↗ Share CV text</button><button class="btn soft" id="clear">Clear form</button></div>
+<p class="hint">PDF save karne ke liye print window me “Save as PDF” select karein. Photo aur details isi browser me rehti hain.</p>
+</section>
+<section class="panel preview">
+<div class="previewbar"><div><h2>👀 Live preview</h2><div class="muted" style="font-size:12px">Aapki changes foran yahan nazar aayengi</div></div><button class="btn primary" onclick="window.print()">PDF Save</button></div>
+<article id="paper" class="paper">
+<div class="cvhead"><img id="cvphoto" class="cvphoto"><div><h1 class="cvname" id="pname">Your Name</h1><div class="jobtitle" id="ptitle">Professional Title</div><div class="contact" id="pcontact">Phone · Email · Address</div></div></div>
+<div class="cvsection" id="sumsec"><h3>Profile</h3><p id="psum">Your professional summary will appear here.</p></div>
+<div class="cvsection" id="expsec"><h3>Work Experience</h3><div class="item"><strong id="pjob">Job title</strong><small id="pcompany">Company · Duration · Location</small><p id="pexp">Your responsibilities and achievements will appear here.</p></div></div>
+<div class="cvsection" id="edusec"><h3>Education</h3><div class="item"><strong id="pdegree">Degree / Qualification</strong><small id="pinst">Institute · Year · Grade</small></div></div>
+<div class="cvsection" id="skillsec"><h3>Key Skills</h3><div class="chips" id="pskills"><span class="chip">Your skills</span></div></div>
+<div class="cvsection" id="langsec"><h3>Languages</h3><p id="plang"></p></div>
+<div class="cvsection" id="certsec"><h3>Certifications</h3><p id="pcerts"></p></div>
+<div class="cvsection" id="projsec"><h3>Projects & Achievements</h3><p id="pprojects"></p></div>
+</article></section></div>
+<section class="steps"><h2>CV Kaise Banaye - 3 Steps</h2><div class="stepgrid">
+<div class="step"><div class="num">1</div><h3>Details add karein</h3><p>Apna naam, contact, education, skills aur experience fill karein.</p></div>
+<div class="step"><div class="num">2</div><h3>Design select karein</h3><p>10 professional templates me se pasand ka style chunein. Preview live update hoga.</p></div>
+<div class="step"><div class="num">3</div><h3>PDF save karein</h3><p>Download PDF dabayein aur print dialog me “Save as PDF” choose karein.</p></div>
+</div></section></main>
+<div id="adminGate" class="admin-overlay" style="display:none">
+ <div class="admin-modal">
+  <button id="closeAdminGate" class="admin-close" aria-label="Close">×</button>
+  <div class="admin-mark">🔐</div><h2>Admin Login</h2>
+  <p>Admin panel kholne ke liye access code enter karein.</p>
+  <input id="adminCode" type="password" placeholder="Admin access code" autocomplete="off">
+  <button id="adminLogin" class="btn primary" style="width:100%;margin-top:12px">Login to Admin</button>
+  <div id="adminError" class="admin-error"></div>
+ </div>
+</div>
+<section id="adminDashboard" class="admin-dashboard" style="display:none">
+ <div class="admin-dash-head"><div><span class="admin-tag">ADMIN AREA</span><h2>Website Dashboard</h2><p>Is browser mein record hui CV activity</p></div><button id="adminLogout" class="btn soft">Logout</button></div>
+ <div class="admin-stats">
+  <div class="admin-stat"><span>Total CVs Created</span><strong id="adminTotal">0</strong><small>Is browser/device par</small></div>
+  <div class="admin-stat"><span>Today's CVs</span><strong id="adminToday">0</strong><small>Aaj create ki gayi</small></div>
+  <div class="admin-stat"><span>This Month</span><strong id="adminMonth">0</strong><small>Current month</small></div>
+ </div>
+ <div class="admin-lower"><div><h3>Template usage</h3><div id="adminTemplates"></div></div><div><h3>Recent activity</h3><div id="adminRecent" class="admin-recent">Abhi koi CV activity nahi.</div></div></div>
+ <p class="admin-note">Privacy: CV ka naam, phone, email ya CV content store nahi hota. Sirf local counting aur template selection record hoti hai. Browser data clear karne par stats reset ho sakte hain.</p>
+</section>
+
+<footer>Free CV Maker · Create a better first impression <button id="adminOpen" class="admin-trigger" type="button">Admin</button></footer>
+<script>
+const ids=['name','title','phone','email','address','summary','job','company','duration','workplace','experience','degree','institute','year','grade','skills','languages','certs','projects'];
+const $=id=>document.getElementById(id),v=id=>$(id).value.trim();
+let chosen=1,photoData='';
+function safe(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function section(id,show){$(id).style.display=show?'block':'none'}
+function update(){
+$('pname').textContent=v('name')||'Your Name';$('ptitle').textContent=v('title')||'Professional Title';
+$('pcontact').innerHTML=[v('phone'),v('email'),v('address')].filter(Boolean).map(s=>'<span>'+safe(s)+'</span>').join(' · ')||'Phone · Email · Address';
+$('psum').textContent=v('summary')||'Your professional summary will appear here.';section('sumsec',!!v('summary'));
+$('pjob').textContent=v('job')||'Job title';$('pcompany').textContent=[v('company'),v('duration'),v('workplace')].filter(Boolean).join(' · ')||'Company · Duration · Location';
+$('pexp').textContent=v('experience')||'Your responsibilities and achievements will appear here.';section('expsec',!!(v('job')||v('company')||v('experience')));
+$('pdegree').textContent=v('degree')||'Degree / Qualification';$('pinst').textContent=[v('institute'),v('year'),v('grade')].filter(Boolean).join(' · ');section('edusec',!!(v('degree')||v('institute')||v('year')));
+let skills=v('skills').split(',').map(x=>x.trim()).filter(Boolean);$('pskills').innerHTML=skills.map(x=>'<span class="chip">'+safe(x)+'</span>').join('');section('skillsec',skills.length>0);
+$('plang').textContent=v('languages');section('langsec',!!v('languages'));$('pcerts').textContent=v('certs');section('certsec',!!v('certs'));$('pprojects').textContent=v('projects');section('projsec',!!v('projects'));
+$('paper').className='paper t'+chosen;
+$('cvphoto').src=photoData;$('cvphoto').style.display=photoData?'block':'none';
+}
+ids.forEach(id=>$(id).addEventListener('input',update));
+document.querySelectorAll('.tpl').forEach(b=>b.addEventListener('click',()=>{chosen=+b.dataset.t;document.querySelectorAll('.tpl').forEach(x=>x.classList.remove('active'));b.classList.add('active');update()}));
+$('photo').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/'))return alert('Please choose an image file.');let r=new FileReader();r.onload=()=>{photoData=r.result;$('avatar').innerHTML='<img alt="Selected photo" src="'+photoData+'">';update()};r.readAsDataURL(f)});
+$('clear').addEventListener('click',()=>{if(!confirm('Kya aap tamam details clear karna chahte hain?'))return;ids.forEach(id=>$(id).value='');$('photo').value='';photoData='';$('avatar').textContent='＋';update()});
+$('share').addEventListener('click',async()=>{let text='My CV\\n'+ids.map(id=>{let label=id.charAt(0).toUpperCase()+id.slice(1);return v(id)?label+': '+v(id):''}).filter(Boolean).join('\\n');try{if(navigator.share)await navigator.share({title:'My CV',text});else{await navigator.clipboard.writeText(text);alert('CV text copied!')}}catch(e){}});
+
+// Admin panel: local-only anonymous CV/template counters.
+const ADMIN_ACCESS_CODE = 'suhayb2010';
+const ADMIN_STATS_KEY = 'freeCvMakerAdminStats_v1';
+function readAdminStats(){try{return JSON.parse(localStorage.getItem(ADMIN_STATS_KEY)||'{"events":[]}')}catch(e){return {events:[]}}}
+function saveAdminEvent(){
+ const stats=readAdminStats(), today=new Date().toISOString().slice(0,10);
+ const last=stats.events[stats.events.length-1];
+ // Count a CV once when a visitor first enters details; avoid counting every keystroke.
+ if(!last || (Date.now()-(last.time||0)>30*60*1000)){
+  stats.events.push({time:Date.now(),date:today,template:chosen});
+  localStorage.setItem(ADMIN_STATS_KEY,JSON.stringify(stats));
+  refreshAdmin();
+ }
+}
+let adminCounted=false;
+function maybeCountCV(){
+ if(adminCounted)return;
+ if(v('name')||v('phone')||v('email')||v('job')||v('degree')){
+  adminCounted=true;saveAdminEvent();
+ }
+}
+ids.forEach(id=>$(id).addEventListener('input',maybeCountCV));
+document.querySelectorAll('.tpl').forEach(b=>b.addEventListener('click',()=>{if(adminCounted){let s=readAdminStats();let last=s.events[s.events.length-1];if(last){last.template=chosen;localStorage.setItem(ADMIN_STATS_KEY,JSON.stringify(s));refreshAdmin()}}}));
+function refreshAdmin(){
+ const events=readAdminStats().events,now=new Date(),today=now.toISOString().slice(0,10),month=today.slice(0,7);
+ $('adminTotal').textContent=events.length;
+ $('adminToday').textContent=events.filter(e=>e.date===today).length;
+ $('adminMonth').textContent=events.filter(e=>(e.date||'').slice(0,7)===month).length;
+ const counts={};for(let n=1;n<=10;n++)counts[n]=events.filter(e=>e.template===n).length;
+ const max=Math.max(1,...Object.values(counts));
+ $('adminTemplates').innerHTML=Object.entries(counts).map(([n,c])=>'<div class="admin-barrow"><span>Template '+n+'</span><div class="admin-bar"><i style="width:'+(c/max*100)+'%"></i></div><b>'+c+'</b></div>').join('');
+ const recent=events.slice(-8).reverse();
+ $('adminRecent').innerHTML=recent.length?recent.map(e=>'<div>• '+new Date(e.time).toLocaleString()+' — Template '+e.template+'</div>').join(''):'Abhi koi CV activity nahi.';
+}
+$('adminOpen').addEventListener('click',()=>{$('adminGate').style.display='grid';$('adminCode').value='';$('adminError').textContent='';$('adminCode').focus()});
+$('closeAdminGate').addEventListener('click',()=>$('adminGate').style.display='none');
+$('adminLogin').addEventListener('click',()=>{
+ if($('adminCode').value===ADMIN_ACCESS_CODE){
+  $('adminGate').style.display='none';$('adminDashboard').style.display='block';refreshAdmin();$('adminDashboard').scrollIntoView({behavior:'smooth'});
+ }else{$('adminError').textContent='Wrong code. Dobara try karein.'}
+});
+$('adminCode').addEventListener('keydown',e=>{if(e.key==='Enter')$('adminLogin').click()});
+$('adminLogout').addEventListener('click',()=>{$('adminDashboard').style.display='none';window.scrollTo({top:0,behavior:'smooth'})});
+
+update();
+</script></body></html>
